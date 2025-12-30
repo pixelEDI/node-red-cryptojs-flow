@@ -1,0 +1,284 @@
+[
+    {
+        "id": "32497e98cc127a6b",
+        "type": "inject",
+        "z": "59d2161df7e049bb",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "das ist mein verschlüsselter Text: iusearchbtw",
+        "payloadType": "str",
+        "x": 270,
+        "y": 120,
+        "wires": [
+            [
+                "cf7139f56bf1b64f"
+            ]
+        ]
+    },
+    {
+        "id": "cf7139f56bf1b64f",
+        "type": "function",
+        "z": "59d2161df7e049bb",
+        "name": "function 33",
+        "func": "// CryptoJS im Tab Setup hinterlegen\n\n// Beispiel-Daten\nconst originalText = msg.payload || \"hallo pixeledi\";\nconst secretKey = \"DasIstmeinTopS3cr3T#PW@1337\";\n\n// AES Verschlüsselung\nconst encrypted = cryptojs.AES.encrypt(originalText, secretKey).toString();\n\n// AES Entschlüsselung (zur Demonstration\nconst decrypted = cryptojs.AES.decrypt(encrypted, secretKey).toString(cryptojs.enc.Utf8);\n\n// Ergebnis für Visualisierung vorbereiten\nmsg.payload = {\n    original: originalText,\n    verschluesselt: encrypted,\n    entschluesselt: decrypted,\n    laenge_original: originalText.length,\n    laenge_encrypted: encrypted.length\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [
+            {
+                "var": "cryptojs",
+                "module": "crypto-js"
+            }
+        ],
+        "x": 450,
+        "y": 120,
+        "wires": [
+            [
+                "183acf47c3a9f149"
+            ]
+        ]
+    },
+    {
+        "id": "183acf47c3a9f149",
+        "type": "debug",
+        "z": "59d2161df7e049bb",
+        "name": "debug 27",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 620,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "2dcdeb58659ff48b",
+        "type": "function",
+        "z": "59d2161df7e049bb",
+        "name": "encrypt",
+        "func": "\nconst text = msg.payload;\nconst key = msg.key || \"MeinPasswort123\";\n\n// Verschlüsseln\nmsg.payload = cryptojs.AES.encrypt(text, key).toString();\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [
+            {
+                "var": "cryptojs",
+                "module": "crypto-js"
+            }
+        ],
+        "x": 380,
+        "y": 440,
+        "wires": [
+            [
+                "800847b30ae9f435"
+            ]
+        ]
+    },
+    {
+        "id": "e77a907d3d35fd8d",
+        "type": "function",
+        "z": "59d2161df7e049bb",
+        "name": "decrypt",
+        "func": "\nconst encrypted = msg.payload;\nconst key = msg.key || \"MeinPasswort123\";\n\n// Entschlüsseln\nmsg.payload  = cryptojs.AES.decrypt(encrypted, key).toString(cryptojs.enc.Utf8);\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [
+            {
+                "var": "cryptojs",
+                "module": "crypto-js"
+            }
+        ],
+        "x": 380,
+        "y": 480,
+        "wires": [
+            [
+                "4ded00864c6818f4"
+            ]
+        ]
+    },
+    {
+        "id": "1581fef5604fccdf",
+        "type": "link in",
+        "z": "59d2161df7e049bb",
+        "name": "encrypt",
+        "links": [],
+        "x": 245,
+        "y": 440,
+        "wires": [
+            [
+                "2dcdeb58659ff48b"
+            ]
+        ]
+    },
+    {
+        "id": "edde323a06f7b5c4",
+        "type": "link in",
+        "z": "59d2161df7e049bb",
+        "name": "decrypt",
+        "links": [],
+        "x": 245,
+        "y": 480,
+        "wires": [
+            [
+                "e77a907d3d35fd8d"
+            ]
+        ]
+    },
+    {
+        "id": "800847b30ae9f435",
+        "type": "link out",
+        "z": "59d2161df7e049bb",
+        "name": "link out 2",
+        "mode": "return",
+        "links": [],
+        "x": 515,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "4ded00864c6818f4",
+        "type": "link out",
+        "z": "59d2161df7e049bb",
+        "name": "link out 3",
+        "mode": "return",
+        "links": [],
+        "x": 515,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "94d749182e4e20ba",
+        "type": "inject",
+        "z": "59d2161df7e049bb",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "key",
+                "v": "einhochsicherheitspasswort",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "hallo crytpojs modul",
+        "payloadType": "str",
+        "x": 250,
+        "y": 240,
+        "wires": [
+            [
+                "84db6bcc4cb1145c"
+            ]
+        ]
+    },
+    {
+        "id": "84db6bcc4cb1145c",
+        "type": "link call",
+        "z": "59d2161df7e049bb",
+        "name": "",
+        "links": [
+            "1581fef5604fccdf"
+        ],
+        "linkType": "static",
+        "timeout": "5",
+        "x": 440,
+        "y": 240,
+        "wires": [
+            [
+                "a365da17f407d6d1"
+            ]
+        ]
+    },
+    {
+        "id": "a365da17f407d6d1",
+        "type": "debug",
+        "z": "59d2161df7e049bb",
+        "name": "debug 28",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 660,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "b7eb1bc3dd0468e5",
+        "type": "inject",
+        "z": "59d2161df7e049bb",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "key",
+                "v": "einhochsicherheitspasswort",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "U2FsdGVkX19MCxQ0iaBhyMcYH8zFCJoQLG9b7MIuIQLfHGmEsfgYZ0Kz3IV1oS8t",
+        "payloadType": "str",
+        "x": 210,
+        "y": 280,
+        "wires": [
+            [
+                "169a88a5f7fadf98"
+            ]
+        ]
+    },
+    {
+        "id": "169a88a5f7fadf98",
+        "type": "link call",
+        "z": "59d2161df7e049bb",
+        "name": "",
+        "links": [
+            "edde323a06f7b5c4"
+        ],
+        "linkType": "static",
+        "timeout": "5",
+        "x": 440,
+        "y": 280,
+        "wires": [
+            [
+                "a365da17f407d6d1"
+            ]
+        ]
+    }
+]
